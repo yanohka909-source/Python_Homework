@@ -1,4 +1,4 @@
-# Подключает библиотеку pytest 
+# Подключает библиотеку pytest
 import pytest
 # Импортируем класс из файла string_utils.py
 from string_utils import StringUtils
@@ -6,14 +6,18 @@ from string_utils import StringUtils
 # Первый тест
 # capitalize - позитивный
 # Вызываем функцию
+
+
 def test_capitalize_positive():
     # Создаем класс StringUtils
     utils = StringUtils()
     result = utils.capitalize("skypro")
     assert result == "Skypro"
 
-# Граничный тест для capitalize 
+# Граничный тест для capitalize
 # Вызываем функцию
+
+
 def test_capitalize_empty_string():
     # Создаем класс StringUtils
     utils = StringUtils()
@@ -21,7 +25,7 @@ def test_capitalize_empty_string():
     assert utils.capitalize("") == ""
 
 
-# Граничный тест для capitalize 
+# Граничный тест для capitalize
 # Вызываем функцию
 def test_capitalize_single_char():
     # Создаем класс StringUtils
@@ -41,7 +45,7 @@ def test_capitalize_none():
 
 
 # Второй тест
-# trim - позитивный 
+# trim - позитивный
 # Вызываем функцию
 def test_trim_positive():
     # Создаем класс StringUtils
@@ -52,7 +56,7 @@ def test_trim_positive():
     assert result == "skypro"
 
 
-# Граничный тест для trim 
+# Граничный тест для trim
 # Вызываем функцию
 def test_trim_no_spaces():
     # Создаем класс StringUtils
@@ -61,7 +65,7 @@ def test_trim_no_spaces():
     assert utils.trim("skypro") == "skypro"
 
 
-# Граничный тест для trim 
+# Граничный тест для trim
 # Вызываем функцию
 def test_trim_only_spaces():
     # Создаем класс StringUtils
@@ -70,7 +74,7 @@ def test_trim_only_spaces():
     assert utils.trim("  ") == ""
 
 
-# trim - негативный 
+# trim - негативный
 # Вызываем функцию
 def test_trim_none():
     # Создаем класс StringUtils
@@ -81,7 +85,7 @@ def test_trim_none():
 
 
 # Третий тест
-# Тест для contains - позитивный 
+# Тест для contains - позитивный
 # Вызываем функцию
 def test_contains_positive():
     # Создаем класс StringUtils
@@ -90,7 +94,7 @@ def test_contains_positive():
     assert utils.contains("SkyPro", "S") is True
 
 
-# Тест для contains - негативный 
+# Тест для contains - негативный
 # Вызываем функцию
 def test_contains_false():
     # Создаем класс StringUtils
@@ -99,7 +103,7 @@ def test_contains_false():
     assert utils.contains("SkyPro", "U") is False
 
 
-# Тест для contains - граничный 
+# Тест для contains - граничный
 # Вызываем функцию
 def test_contains_empty_string():
     # Создаем класс StringUtils
@@ -108,8 +112,10 @@ def test_contains_empty_string():
     assert utils.contains("", "S") is False
 
 # Четвертый тест
-# Тест для delete_symbol - позитивный 
+# Тест для delete_symbol - позитивный
 # Вызываем функцию
+
+
 def test_delete_symbol_positive():
     # Создаем класс StringUtils
     utils = StringUtils()
@@ -126,7 +132,7 @@ def test_delete_symbol_substring():
     assert utils.delete_symbol("SkyPro", "Pro") == "Sky"
 
 
-# Тест для delete_symbol - граничный 
+# Тест для delete_symbol - граничный
 # Вызываем функцию
 def test_delete_symbol_not_found():
     # Создаем класс StringUtils
@@ -135,7 +141,7 @@ def test_delete_symbol_not_found():
     assert utils.delete_symbol("SkyPro", "Z") == "SkyPro"
 
 
-# Тест для delete_symbol - граничный 
+# Тест для delete_symbol - граничный
 # Вызываем функцию
 def test_delete_symbol_all():
     # Создаем класс StringUtils
@@ -144,7 +150,7 @@ def test_delete_symbol_all():
     assert utils.delete_symbol("sss", "s") == ""
 
 
-# Тест для delete_symbol - негативный 
+# Тест для delete_symbol - негативный
 # Вызываем функцию
 def test_delete_symbol_none():
     # Создаем класс StringUtils
@@ -152,4 +158,3 @@ def test_delete_symbol_none():
     # Проверяем, что при передаче None возникает ошибка AttributeError
     with pytest.raises(AttributeError):
         utils.delete_symbol(None, "f")
-
